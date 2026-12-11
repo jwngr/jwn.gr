@@ -27,12 +27,12 @@
     "@ianvs/prettier-plugin-sort-imports": "4.7.1",
     "@types/lodash": "4.17.25",
     "@types/remove-markdown": "0.3.4",
-    "eslint": "10.8.0",
+    "eslint": "10.16.0",
     "eslint-plugin-astro": "1.7.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "prettier": "3.9.6",
     "prettier-plugin-astro": "0.14.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.59.4"
+    "typescript-eslint": "8.75.0"
   }
 }
