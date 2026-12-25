@@ -53,8 +53,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       document.head.appendChild(script);
 
       window.dataLayer = window.dataLayer || [];
-      function gtag(...args) {
-        window.dataLayer.push(args);
+      function gtag() {
+        // Google processes the arguments object as a command, not a plain array.
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer.push(arguments);
       }
       gtag('js', new Date());
       gtag('config', 'G-K9FPXSLMEP', {page_location: location.origin + location.pathname});
