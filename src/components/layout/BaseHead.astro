@@ -44,5 +44,22 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <!-- Astro-specific meta tag which adds build metadata. -->
   <meta name="generator" content={Astro.generator} />
 
+  <!-- Google Analytics. -->
+  <script is:inline>
+    if (['jwn.gr', 'www.jwn.gr'].includes(location.hostname)) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-K9FPXSLMEP';
+      document.head.appendChild(script);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(...args) {
+        window.dataLayer.push(args);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-K9FPXSLMEP', {page_location: location.origin + location.pathname});
+    }
+  </script>
+
   <slot />
 </head>
