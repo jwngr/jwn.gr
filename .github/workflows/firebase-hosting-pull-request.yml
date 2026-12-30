@@ -40,7 +40,8 @@ jobs:
         uses: ./.github/actions/setup-ci
         with:
           run-build: 'true'
-      - uses: FirebaseExtended/action-hosting-deploy@v0
+      - if: github.actor != 'dependabot[bot]'
+        uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JWNGR_5CB4B }}
