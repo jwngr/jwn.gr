@@ -44,6 +44,25 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <!-- Astro-specific meta tag which adds build metadata. -->
   <meta name="generator" content={Astro.generator} />
 
+  <script is:inline>
+    if (location.origin === 'https://jwn.gr') {
+      const script = document.createElement('script');
+      script.src = 'https://runbeacon.dev/v1/beacon.js';
+      script.referrerPolicy = 'no-referrer';
+      script.onload = () => {
+        window.beacon?.init({
+          site: 'ff0046e1-29bb-4d19-9203-bcfecca2ed94',
+          capture: {pageviews: false, markedClicks: false, outboundLinks: true, downloads: false},
+          context: false,
+        });
+        window.beacon?.page(undefined, {
+          path: new URL(document.querySelector('link[rel=canonical]').href).pathname,
+        });
+      };
+      document.head.appendChild(script);
+    }
+  </script>
+
   <!-- Google Analytics. -->
   <script is:inline>
     if (['jwn.gr', 'www.jwn.gr'].includes(location.hostname)) {

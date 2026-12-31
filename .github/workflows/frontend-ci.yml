@@ -39,3 +39,21 @@ jobs:
         with:
           run-lint: 'true'
           run-build: 'true'
+      - name: Report homepage size to Run Beacon
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          BEACON_BUILD_WRITER: ${{ secrets.BEACON_BUILD_WRITER }}
+        run: |
+          if [ -z "$BEACON_BUILD_WRITER" ]; then
+            echo "::notice::Set BEACON_BUILD_WRITER to enable build reporting"
+            exit 0
+          fi
+          jq -n --arg branch "$GITHUB_REF_NAME" --arg commit "$GITHUB_SHA" \
+            --arg run "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --argjson size "$(wc -c < dist/index.html)" \
+            '{runs:[{branch:$branch,commit:$commit,runId:$run,metrics:{"homepage.size":$size},units:{"homepage.size":"bytes"}}]}' |
+            curl -fsS --max-time 10 https://app.runbeacon.dev/api/v1/runs \
+              -H "Authorization: Bearer $BEACON_BUILD_WRITER" \
+              -H 'Content-Type: application/json' --data-binary @- |
+            jq -e '.results[0].status | . == "accepted" or . == "duplicate"'
