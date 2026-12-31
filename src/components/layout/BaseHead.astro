@@ -52,7 +52,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       script.onload = () => {
         window.beacon?.init({
           site: 'ff0046e1-29bb-4d19-9203-bcfecca2ed94',
-          capture: false,
+          capture: {pageviews: false, markedClicks: false, outboundLinks: true, downloads: false},
           context: false,
         });
         window.beacon?.page(undefined, {
