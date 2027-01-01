@@ -15,24 +15,24 @@
     "update-deps": "npx npm-check-updates -u && npm install"
   },
   "dependencies": {
-    "@astrojs/check": "0.9.10",
+    "@astrojs/check": "0.9.12",
     "@astrojs/mdx": "7.0.5",
     "@astrojs/react": "6.0.2",
-    "@astrojs/rss": "4.0.19",
-    "@astrojs/sitemap": "3.7.3",
-    "astro": "7.1.6"
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.5"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@ianvs/prettier-plugin-sort-imports": "4.7.1",
-    "@types/lodash": "4.17.25",
+    "@types/lodash": "4.17.28",
     "@types/remove-markdown": "0.3.4",
-    "eslint": "10.8.0",
+    "eslint": "10.17.0",
     "eslint-plugin-astro": "1.7.0",
     "eslint-plugin-react-hooks": "7.1.1",
-    "prettier": "3.9.6",
+    "prettier": "3.10.3",
     "prettier-plugin-astro": "0.14.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.59.4"
+    "typescript-eslint": "8.79.0"
   }
 }
