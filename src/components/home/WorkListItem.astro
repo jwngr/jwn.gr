@@ -21,33 +21,39 @@ const endYearSuffix = endYear ? `${endYear?.toString().slice(-2)}` : '';
   <FlexRow gap={8} align="center" justify="flex-start">
     <Text class="work-name">{name}</Text>
     <Text as="h5" class="work-years-mobile" light>
-      <Text as="span" light>{startYear}</Text>
-      <Text as="span" light>–</Text>
-      {
-        endYearSuffix ? (
-          <Text as="span" light>
-            {endYearSuffix}
-          </Text>
-        ) : (
-          <Spacer x={20} />
-        )
-      }
-    </Text>
-  </FlexRow>
-  <Text class="work-role" flex light>{role}</Text>
-  <!-- TODO: `light` up here should apply to all spans and not require them to redeclare. -->
-  <Text as="h5" class="work-years-desktop" light>
-    <Text as="span" light>{startYear}</Text>
-    <Text as="span" light>–</Text>
-    {
-      endYearSuffix ? (
+      <Text as="span" light>
+        {startYear}
+      </Text>
+      <Text as="span" light>
+        –
+      </Text>
+      {endYearSuffix ? (
         <Text as="span" light>
           {endYearSuffix}
         </Text>
       ) : (
         <Spacer x={20} />
-      )
-    }
+      )}
+    </Text>
+  </FlexRow>
+  <Text class="work-role" flex light>
+    {role}
+  </Text>
+  <!-- TODO: `light` up here should apply to all spans and not require them to redeclare. -->
+  <Text as="h5" class="work-years-desktop" light>
+    <Text as="span" light>
+      {startYear}
+    </Text>
+    <Text as="span" light>
+      –
+    </Text>
+    {endYearSuffix ? (
+      <Text as="span" light>
+        {endYearSuffix}
+      </Text>
+    ) : (
+      <Spacer x={20} />
+    )}
   </Text>
 
   <style>

@@ -29,7 +29,9 @@ let {frontmatter} = Astro.props;
 
     <main>
       <Spacer y={32} />
-      <Text as="h1" bold>{frontmatter.title}</Text>
+      <Text as="h1" bold>
+        {frontmatter.title}
+      </Text>
       <Spacer y={4} />
       <Text class="blog-post-metadata" as="h3" light>
         <span>{LONG_MONTH_DATE_FORMATTER.format(new Date(frontmatter.publishDate))}</span>
