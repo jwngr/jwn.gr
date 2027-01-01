@@ -19,7 +19,9 @@ const heightMobile = typeof y === 'number' ? `${y}px` : y?.mobile ? `${y.mobile}
 const flexValue = flex === true ? 1 : flex === false ? 0 : flex;
 ---
 
-<div class:list={['spacer', className]} {...rest}>&nbsp;</div>
+<div class:list={['spacer', className]} {...rest}>
+  &nbsp;
+</div>
 
 <style define:vars={{widthDesktop, widthMobile, heightDesktop, heightMobile, flexValue}}>
   .spacer {

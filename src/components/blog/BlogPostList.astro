@@ -13,5 +13,7 @@ const posts = await getPostsByPublishDate(limit);
 ---
 
 <FlexColumn gap={{mobile: 8, desktop: 0}}>
-  {posts.map((post) => <BlogPostListItem post={post} />)}
+  {posts.map((post) => (
+    <BlogPostListItem post={post} />
+  ))}
 </FlexColumn>

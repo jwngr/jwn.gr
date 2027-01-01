@@ -18,8 +18,12 @@ const postUrl = Urls.forPost(post.id);
 ---
 
 <ListItem url={postUrl} gap={{mobile: 0, desktop: 24}}>
-  <Text flex truncate class="blog-post-title">{title}</Text>
-  <Text as="h5" class="blog-post-date">{formattedDate}</Text>
+  <Text flex truncate class="blog-post-title">
+    {title}
+  </Text>
+  <Text as="h5" class="blog-post-date">
+    {formattedDate}
+  </Text>
 </ListItem>
 
 <style>

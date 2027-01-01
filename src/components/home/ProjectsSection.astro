@@ -6,7 +6,9 @@ import ProjectListItem from './ProjectListItem.astro';
 ---
 
 <FlexColumn gap={12}>
-  <Text as="h2" monospace>Projects</Text>
+  <Text as="h2" monospace>
+    Projects
+  </Text>
   <FlexColumn gap={{mobile: 8, desktop: 0}}>
     <!-- Active projects. -->
     <ProjectListItem projectId={ProjectId.SixDegreesOfWikipedia} />

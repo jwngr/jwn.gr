@@ -15,12 +15,12 @@ const orderedWorkEntryIds = [
 ---
 
 <FlexColumn gap={12}>
-  <Text as="h2" monospace>Work & Education</Text>
+  <Text as="h2" monospace>
+    Work & Education
+  </Text>
   <FlexColumn gap={{mobile: 8, desktop: 0}}>
-    {
-      orderedWorkEntryIds.map((experienceItemId) => (
-        <WorkListItem experienceItemId={experienceItemId} />
-      ))
-    }
+    {orderedWorkEntryIds.map((experienceItemId) => (
+      <WorkListItem experienceItemId={experienceItemId} />
+    ))}
   </FlexColumn>
 </FlexColumn>

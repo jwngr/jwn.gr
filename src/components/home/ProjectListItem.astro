@@ -15,7 +15,9 @@ const {name, description, url} = ALL_PROJECTS[projectId];
 
 <ListItem url={url} gap={{mobile: 0, desktop: 32}}>
   <Text class="project-name">{name}</Text>
-  <Text class="project-description" light flex>{description}</Text>
+  <Text class="project-description" light flex>
+    {description}
+  </Text>
 </ListItem>
 
 <style>

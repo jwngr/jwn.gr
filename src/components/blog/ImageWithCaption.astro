@@ -15,7 +15,9 @@ const {src, alt, caption} = Astro.props;
 
 <figure class="image-with-caption">
   <Image src={src} alt={alt} class="image" />
-  <figcaption><Text as="h6">{caption}</Text></figcaption>
+  <figcaption>
+    <Text as="h6">{caption}</Text>
+  </figcaption>
 </figure>
 
 <style>

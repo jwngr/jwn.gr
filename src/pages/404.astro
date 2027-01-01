@@ -9,7 +9,9 @@ import {Urls} from '../lib/urls';
 <HomeLayout title="Jacob Wenger" showFooter={false}>
   <FlexColumn class="wrapper" align="center" justify="center" gap={20} flex>
     <Text as="h1">404: Page not found</Text>
-    <Link href={Urls.forHome()} underline="always"><Text as="p">Return home</Text></Link>
+    <Link href={Urls.forHome()} underline="always">
+      <Text as="p">Return home</Text>
+    </Link>
   </FlexColumn>
 </HomeLayout>
 
